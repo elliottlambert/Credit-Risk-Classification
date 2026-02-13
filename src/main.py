@@ -1,5 +1,7 @@
 import pandas as pd
 from preprocessing import preprocess_data
+from train import train_logistic_model
+from xgboost import XGBClassifier
 
 def main():
     df = pd.read_csv("data/cs-training.csv", index_col=0)
@@ -23,6 +25,10 @@ def main():
     print("\nMax values after capping:")
     print(df[cols_to_check].max())
     print("\nAge min/max:", df["age"].min(), df["age"].max())
+
+    model, X_test, y_test, y_pred_proba = train_logistic_model(df)
+
+    xgb_model, X_test_xgb, y_test_xgb, y_pred_proba_xgb = train_xgb_model(df)
 
 if __name__ == "__main__":
     main()
