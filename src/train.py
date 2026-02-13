@@ -1,10 +1,12 @@
 import pandas as pd
+import os
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from xgboost import XGBClassifier
+import joblib
 
 
 def train_logistic_model(df: pd.DataFrame):
@@ -31,6 +33,9 @@ def train_logistic_model(df: pd.DataFrame):
 
     y_pred_proba = pipe.predict_proba(X_test)[:, 1]
     roc_auc = roc_auc_score(y_test, y_pred_proba)
+
+    os.makedirs("models", exist_ok=True)
+    joblib.dump(pipe, "models/logreg_pipeline.pkl")
 
     return pipe, X_test, y_test, y_pred_proba
 
@@ -60,6 +65,8 @@ def train_xgb_model(df: pd.DataFrame):
 
     y_pred_proba = model.predict_proba(X_test)[:, 1]
     roc_auc = roc_auc_score(y_test, y_pred_proba)
+
+    joblib.dump(model, "models/xgb_model.pkl")
 
     return model, X_test, y_test, y_pred_proba
 
