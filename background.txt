@@ -1,0 +1,41 @@
+This project implements a probability-of-default (PD) model to estimate borrower credit risk using structured financial data.
+
+Credit risk refers to the risk that a borrower fails to repay a loan. Financial institutions quantify this risk by estimating the Probability of Default (PD) prior to loan approval.
+
+In this context, loan default is defined as a borrower failing to meet repayment obligations (e.g. 90+ days delinquent, insolvency, or other contractual breach). In the dataset:
+
+    - default = 1 indicates borrower default
+    - default = 0 indicates borrower repayment
+
+This creates a binary classification problem:
+
+    - Input: Borrower financial and behavioural features
+    - Output: Estimated probability of default
+
+Typical features include:
+
+    - Age
+    - Income
+    - Debt-to-income ratio
+    - Revolving credit utilisation
+    - Number of past delinquencies
+    - Credit line count
+    - Missed payment history
+
+Financial institutions use PD alongside:
+
+    - Loss Given Default (LGD)
+    - Exposure at Default (EAD)
+
+to estimate expected loss:
+
+    - Expected Loss = PD × LGD × EAD
+
+Accurate PD modelling enables banks to:
+
+    - Approve or reject credit applications
+    - Adjust pricing (interest rates)
+    - Allocate regulatory capital
+    - Manage portfolio-level risk exposure
+
+This project demonstrates a structured modelling workflow to estimate borrower default risk using interpretable machine learning techniques.
