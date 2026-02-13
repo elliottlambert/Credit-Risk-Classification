@@ -4,6 +4,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
+from xgboost import XGBClassifier
 
 
 def train_logistic_model(df: pd.DataFrame):
@@ -30,8 +31,6 @@ def train_logistic_model(df: pd.DataFrame):
 
     y_pred_proba = pipe.predict_proba(X_test)[:, 1]
     roc_auc = roc_auc_score(y_test, y_pred_proba)
-
-    print(f"\nROC-AUC (LogReg + scaling): {roc_auc:.4f}")
 
     return pipe, X_test, y_test, y_pred_proba
 
@@ -61,8 +60,6 @@ def train_xgb_model(df: pd.DataFrame):
 
     y_pred_proba = model.predict_proba(X_test)[:, 1]
     roc_auc = roc_auc_score(y_test, y_pred_proba)
-
-    print(f"\nROC-AUC (XGBoost): {roc_auc:.4f}")
 
     return model, X_test, y_test, y_pred_proba
 
